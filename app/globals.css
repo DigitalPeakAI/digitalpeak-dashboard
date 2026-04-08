@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── DigitalPeak Brand Colors ── */
+:root {
+  --dp-cyan:    #22D3EE;   /* "Peak" cyan */
+  --dp-cyan-dim: #0ea5c9;
+  --dp-bg:      #06060A;
+  --dp-surface: #0e0e14;
+  --dp-border:  rgba(34,211,238,0.1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--dp-bg);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a0a10; }
+::-webkit-scrollbar-thumb { background: #1e2a2e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--dp-cyan); }
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* DigitalPeak: "Digital" white, "Peak" cyan */
+.dp-logo-digital { color: #ffffff; }
+.dp-logo-peak    { color: var(--dp-cyan); }
+
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 40%, var(--dp-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Cyan accent glow */
+.cyan-glow { box-shadow: 0 0 20px rgba(34,211,238,0.15); }
+.cyan-border { border-color: rgba(34,211,238,0.25) !important; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.pulse { animation: pulse 1.5s infinite; }
